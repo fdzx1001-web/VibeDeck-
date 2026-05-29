@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;750&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-velvet: #8B0000;
+  --color-brand-velvet-hover: #A30000;
+  --color-brand-charcoal: #121212;
+  --color-brand-surface: #1E1E1E;
+  --color-brand-cream: #FFFDD0;
+}
+
+/* Base resets & custom Android pitch-black layout rules */
+html, body {
+  background-color: #121212 !important; /* AMOLED Charcoal Black background */
+  color: #FFFDD0; /* Warm Cream text by default */
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Web Scrollbar to replicate Android invisible/subtle kinetic scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* Animations matching Android OS hardware-accelerated transitions */
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s cubic-bezier(0.1, 0.76, 0.55, 0.94) forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.1, 0.76, 0.55, 0.94) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Custom classes for staggered column grid to avoid standard flex overflow issues */
+.masonry-columns {
+  column-gap: 12px;
+}
+
+/* Pitch-black charcoal themes */
+.bg-neutral-850 {
+  background-color: #151515;
+}
+
+.bg-neutral-900 {
+  background-color: #1E1E1E !important; /* Lighter surface gray */
+}
+
+.bg-neutral-925 {
+  background-color: #0d0d0d;
+}
+
+.border-neutral-850 {
+  border-color: #2c2c2c; /* clean contrasting outline border */
+}
+
+.border-neutral-750 {
+  border-color: #3a3a3a;
+}
+
+/* Specific VibeDeck Color Utility overrides */
+.bg-brand-velvet {
+  background-color: #8B0000 !important;
+}
+.hover\:bg-brand-velvet:hover {
+  background-color: #A30000 !important;
+}
+.text-brand-cream {
+  color: #FFFDD0 !important;
+}
+.bg-brand-surface {
+  background-color: #1E1E1E !important;
+}
+
